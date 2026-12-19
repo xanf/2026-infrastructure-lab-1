@@ -1,0 +1,22 @@
+# Долгоживущий Postgres для интерактивной разработки (npm run dev).
+# Тесты его НЕ используют — они поднимают свой эфемерный контейнер через testcontainers.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ticketbox-dev-postgres
+    environment:
+      POSTGRES_USER: ticketbox
+      POSTGRES_PASSWORD: ticketbox
+      POSTGRES_DB: ticketbox
+    ports:
+      - "5439:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticketbox -d ticketbox"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - ticketbox-dev-pgdata:/var/lib/postgresql/data
+
+volumes:
+  ticketbox-dev-pgdata:

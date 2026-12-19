@@ -1,0 +1,36 @@
+{
+  "name": "ticket-box-office-testing-masterclass",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Стартовый проект для «Практики 3» мастер-класса по интеграционному тестированию: билетная касса (Express + React + Postgres) с намеренно заложенными ловушками для демонстрации.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "workspaces": [
+    "packages/shared",
+    "packages/db",
+    "packages/server",
+    "packages/client"
+  ],
+  "scripts": {
+    "dev": "node scripts/db-up-if-needed.mjs && node scripts/seed.mjs && concurrently -n server,client -c blue,green \"npm run dev --workspace=packages/server\" \"npm run dev --workspace=packages/client\"",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspace=packages/shared && npm run test --workspace=packages/db && npm run test --workspace=packages/server && npm run test --workspace=packages/client",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:up": "node scripts/db-up-if-needed.mjs",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "seed": "node scripts/seed.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11",
+    "zod": "^4.5.2"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.2"
+  }
+}
