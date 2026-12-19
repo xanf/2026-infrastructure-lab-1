@@ -1,0 +1,5 @@
+{
+  "name": "ticketbox",
+  "portVar": "CLIENT_PORT",
+  "worktree": { "prefix": "branch" }
+}
