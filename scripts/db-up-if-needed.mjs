@@ -23,4 +23,4 @@ if (up.status !== 0) {
   console.error('[ticketbox] Не удалось поднять dev-Postgres. Проверьте, что Docker запущен, или используйте DB_MODE=sqlite.');
   process.exit(up.status ?? 1);
 }
-log('dev-Postgres готов: postgres://ticketbox:ticketbox@localhost:5439/ticketbox');
+log(`dev-Postgres готов: порт ${process.env.DB_PORT ?? 5439}`);

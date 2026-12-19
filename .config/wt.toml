@@ -1,3 +1,11 @@
-# Копия node_modules: у дерева свои зависимости, и они смотрят на его код. Чужой .env не копируем.
+# Сначала копия: следующему хуку нужны зависимости. Чужой .env не копируем.
 [[pre-start]]
 copy = "wt step copy-ignored"
+
+# Порты, имя compose-проекта и адрес базы этого дерева — в его .env. Номер по правилу «проект + ветка».
+[[pre-start]]
+env = "node scripts/tree-env.mjs {{ branch | sanitize_hash }} {{ (repo ~ '-' ~ branch) | hash_port }}"
+
+# Имя проекта считаем из ветки: к этому моменту дерева и его .env уже нет.
+[post-remove]
+db = "docker compose -p ticketbox-{{ branch | sanitize_hash }} down -v --remove-orphans"

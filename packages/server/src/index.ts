@@ -12,7 +12,8 @@ async function main(): Promise<void> {
   const riskShieldClient = createRiskShieldClient(`http://127.0.0.1:${port}`);
   const app = createApp({ db, riskShieldClient });
 
-  app.listen(port, () => {
+  app.listen(port, (error) => {
+    if (error) throw error;
     console.log(`[server] DB_MODE=${resolveDbMode()} · http://localhost:${port}/api/health`);
   });
 }
