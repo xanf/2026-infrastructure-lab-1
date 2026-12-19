@@ -1,0 +1,3 @@
+# Копия node_modules: у дерева свои зависимости, и они смотрят на его код. Чужой .env не копируем.
+[[pre-start]]
+copy = "wt step copy-ignored"

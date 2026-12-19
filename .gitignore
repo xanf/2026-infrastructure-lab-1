@@ -9,3 +9,4 @@ coverage/
 .omc/
 .opencode/
 .data/
+.claude/worktrees/
