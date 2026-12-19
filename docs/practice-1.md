@@ -39,4 +39,4 @@ git switch -C practice p1-3-state   # ветка practice встаёт на ме
 
 ## Песочница с метки `p1-5-ladder`
 
-`.claude/settings.json` включает песочницу Claude Code и не даёт работать без неё: на Linux нужны `bubblewrap` и `socat`, иначе Claude Code не стартует. Команды с Docker и портами (`docker compose`, `npm run dev`, `npm run seed`, `npm run test:all`) вынесены из песочницы — они выполняются без её ограничений.
+`.claude/settings.json` включает песочницу Claude Code и не даёт работать без неё: на Linux нужны `bubblewrap` и `socat`, иначе Claude Code не стартует. Команды с Docker и портами (`docker compose`, `npm run dev`, `npm run dev:names`, `npm run seed`, `npm run test:all`) вынесены из песочницы — они выполняются без её ограничений.

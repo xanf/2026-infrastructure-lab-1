@@ -1,0 +1,7 @@
+# Пример для ~/.codex/config.toml. То же флагами: codex --sandbox workspace-write --ask-for-approval on-request
+# Писать — только в рабочую папку; сеть закрыта; всё, что за пределами песочницы, — с вашего разрешения.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = false

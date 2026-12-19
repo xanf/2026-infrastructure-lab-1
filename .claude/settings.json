@@ -1,3 +1,9 @@
 {
-  "worktree": { "baseRef": "head" }
+  "worktree": { "baseRef": "head" },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": ["docker compose *", "npm run dev", "npm run dev:names", "npm run seed", "npm run test:all"]
+  }
 }
