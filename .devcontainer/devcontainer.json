@@ -1,0 +1,6 @@
+{
+  "name": "ticketbox",
+  "image": "node:26.1.0-trixie-slim",
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
+  "postCreateCommand": "./scripts/setup.sh"
+}

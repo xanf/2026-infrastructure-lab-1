@@ -7,8 +7,7 @@
 ## Быстрый старт
 
 ```bash
-npm ci                          # Node ≥ 18, npm workspaces; Docker нужен для базы и тестов
-npm test                        # тесты поднимают свой Postgres через testcontainers
+./scripts/setup.sh              # версии (Node из mise.toml, Docker), npm ci, типы и тесты — от клона до зелёного
 npm run dev                     # docker compose up + seed + сервер (:3939) + клиент (:5173)
 ```
 
